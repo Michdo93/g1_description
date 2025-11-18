@@ -1,0 +1,7 @@
+services:
+  robot_state_publisher:
+    image: theconstructai/g1_description
+    container_name: robot_state_publisher
+    privileged: true
+    network_mode: host
+    
