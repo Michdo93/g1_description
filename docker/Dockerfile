@@ -1,4 +1,4 @@
-FROM ros:humble-ros-core AS build_stage
+FROM ghcr.io/sloretz/ros:humble-desktop-core AS build_stage
 
 # Install build dependencies
 RUN apt-get update && apt-get install -y \
@@ -20,7 +20,7 @@ SHELL ["/bin/bash", "-c"]
 WORKDIR /ros2_ws
 RUN source /ros_entrypoint.sh && colcon build
 
-FROM ros:humble-ros-core
+FROM ghcr.io/sloretz/ros:humble-desktop-core
 
 RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/ ./" | tee /etc/apt/sources.list.d/qiayuanl_unitree_buildfarm.list && \
     # echo "yaml https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/local.yaml humble" | tee /etc/ros/rosdep/sources.list.d/1-qiayuanl_unitree_buildfarm.list && \
