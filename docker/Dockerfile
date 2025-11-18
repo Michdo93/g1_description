@@ -20,6 +20,11 @@ SHELL ["/bin/bash", "-c"]
 WORKDIR /ros2_ws
 RUN source /ros_entrypoint.sh && colcon build
 
+FROM ros:humble-ros-core
+
+RUN apt-get update && apt-get install -y \
+    ros-humble-unitree-description
+
 # Copy the build artifacts from the build stage
 COPY --from=build_stage /ros2_ws /ros2_ws
 
