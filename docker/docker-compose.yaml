@@ -4,4 +4,5 @@ services:
     container_name: robot_state_publisher
     privileged: true
     network_mode: host
-    
+    entrypoint: /ros_entrypoint.sh
+    command: ["/bin/bash", "-lc", "source /root/ros2_ws/install/setup.bash && ros2 launch g1_description robot_state_publisher.launch.py"]
