@@ -22,8 +22,8 @@ RUN source /ros_entrypoint.sh && colcon build
 
 FROM ros:humble-ros-core
 
-RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/ ./" | sudo tee /etc/apt/sources.list.d/qiayuanl_unitree_buildfarm.list && \
-    echo "yaml https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/local.yaml humble" | sudo tee /etc/ros/rosdep/sources.list.d/1-qiayuanl_unitree_buildfarm.list && \
+RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/ ./" | tee /etc/apt/sources.list.d/qiayuanl_unitree_buildfarm.list && \
+    echo "yaml https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-amd64/local.yaml humble" | tee /etc/ros/rosdep/sources.list.d/1-qiayuanl_unitree_buildfarm.list && \
     apt-get update && apt-get install -y \
     ros-humble-unitree-description
 
