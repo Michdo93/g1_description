@@ -27,6 +27,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'lowstate_jointstate_bridge = g1_description.g1_description.lowstate_jointstate_bridge:main',
         ],
     },
 )

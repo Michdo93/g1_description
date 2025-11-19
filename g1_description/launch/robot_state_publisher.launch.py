@@ -40,17 +40,8 @@ def generate_launch_description():
         parameters=[robot_description, {'publish_frequency': 500.0}],
     )
 
-    node_joint_state_publisher = Node(
-        package='joint_state_publisher',
-        executable='joint_state_publisher',
-        name='joint_state_publisher',
-        output='screen',
-        parameters=[robot_description],
-    )
-
     return LaunchDescription([
         DeclareLaunchArgument('robot_type', default_value='g1'),
         DeclareLaunchArgument('network_interface', default_value='eth0'),
-        node_joint_state_publisher,
         node_robot_state_publisher,
     ])
