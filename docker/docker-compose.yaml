@@ -5,4 +5,4 @@ services:
     privileged: true
     network_mode: host
     entrypoint: /ros_entrypoint.sh
-    command: ["/bin/bash", "-lc", "source /root/ros2_ws/install/setup.bash && ros2 launch g1_description robot_state_publisher.launch.py"]
+    command: ["/bin/bash", "-lc", "source /ros2_ws/install/setup.bash && ros2 launch g1_description robot_state_publisher.launch.py"]
