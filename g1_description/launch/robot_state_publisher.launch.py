@@ -6,7 +6,6 @@ from launch_ros.substitutions import FindPackageShare
 from launch_ros.parameter_descriptions import ParameterValue
 
 
-
 def generate_launch_description():
     robot_type = LaunchConfiguration('robot_type')
     network_interface = LaunchConfiguration('network_interface')
@@ -27,7 +26,12 @@ def generate_launch_description():
         " ", "network_interface:=", network_interface
     ])
 
-    robot_description = {"robot_description": robot_description_command}
+    robot_description = {
+        "robot_description": ParameterValue(
+            robot_description_command,
+            value_type=str
+        )
+    }
 
     node_robot_state_publisher = Node(
         package='robot_state_publisher',
@@ -36,19 +40,12 @@ def generate_launch_description():
         parameters=[robot_description, {'publish_frequency': 500.0}],
     )
 
-    robot_description_param = {
-        "robot_description": ParameterValue(
-            robot_description_command,
-            value_type=str
-        )
-    }
-
     node_joint_state_publisher = Node(
         package='joint_state_publisher',
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        parameters=[robot_description_param],
+        parameters=[robot_description],
     )
 
     return LaunchDescription([
