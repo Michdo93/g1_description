@@ -26,7 +26,8 @@ RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/ja
     apt-get update && apt-get install -y \
     ros-humble-unitree-description \
     ros-humble-realsense2-description \
-    ros-humble-robot-state-publisher
+    ros-humble-robot-state-publisher \
+    ros-humble-joint-state-publisher
 
 # Copy the build artifacts from the build stage
 COPY --from=build_stage /ros2_ws /ros2_ws
