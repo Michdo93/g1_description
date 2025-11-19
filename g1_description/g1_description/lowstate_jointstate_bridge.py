@@ -48,7 +48,7 @@ class G1JointStateBridge(Node):
     def callback(self, msg: LowState):
 
         # msg.motor_state is 34 elements; map each .q field
-        positions = [m.q for m in msg.motor_state[:30]]
+        positions = [m.q for m in msg.motor_state[:29]]
 
         js = JointState()
         js.header.stamp = self.get_clock().now().to_msg()
