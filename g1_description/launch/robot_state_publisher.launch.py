@@ -1,4 +1,3 @@
-import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution, LaunchConfiguration
@@ -10,7 +9,7 @@ def generate_launch_description():
     robot_type = LaunchConfiguration('robot_type')
     network_interface = LaunchConfiguration('network_interface')
 
-    urdf_name = 'g1'  # You can make this dynamic if needed
+    urdf_name = 'g1'
 
     robot_description_command = Command([
         PathJoinSubstitution([FindExecutable(name='xacro')]),
@@ -35,8 +34,16 @@ def generate_launch_description():
         parameters=[robot_description, {'publish_frequency': 500.0}],
     )
 
+    node_joint_state_publisher = Node(
+        package='joint_state_publisher',
+        executable='joint_state_publisher',
+        name='joint_state_publisher',
+        output='screen',
+    )
+
     return LaunchDescription([
         DeclareLaunchArgument('robot_type', default_value='g1'),
         DeclareLaunchArgument('network_interface', default_value='eth0'),
+        node_joint_state_publisher,
         node_robot_state_publisher,
     ])
