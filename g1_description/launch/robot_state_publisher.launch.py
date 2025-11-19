@@ -3,6 +3,8 @@ from launch.actions import DeclareLaunchArgument
 from launch.substitutions import Command, FindExecutable, PathJoinSubstitution, LaunchConfiguration
 from launch_ros.actions import Node
 from launch_ros.substitutions import FindPackageShare
+from launch_ros.parameter_descriptions import ParameterValue
+
 
 
 def generate_launch_description():
@@ -34,12 +36,19 @@ def generate_launch_description():
         parameters=[robot_description, {'publish_frequency': 500.0}],
     )
 
+    robot_description_param = {
+        "robot_description": ParameterValue(
+            robot_description_command,
+            value_type=str
+        )
+    }
+
     node_joint_state_publisher = Node(
         package='joint_state_publisher',
         executable='joint_state_publisher',
         name='joint_state_publisher',
         output='screen',
-        parameters=[robot_description],
+        parameters=[robot_description_param],
     )
 
     return LaunchDescription([
