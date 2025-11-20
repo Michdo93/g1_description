@@ -2,9 +2,8 @@
 
 import rclpy
 from rclpy.node import Node
-
 from sensor_msgs.msg import JointState
-from unitree_hg.msg import LowState 
+from unitree_hg.msg import LowState
 
 class G1JointStateBridge(Node):
     def __init__(self):
@@ -13,6 +12,7 @@ class G1JointStateBridge(Node):
         self.pub = self.create_publisher(JointState, '/joint_states', 10)
         self.sub = self.create_subscription(LowState, 'lf/lowstate', self.callback, 10)
 
+        # Must match EXACT motor ID order from hardware
         self.joint_names = [
             "left_hip_pitch_joint",
             "left_hip_roll_joint",
@@ -41,8 +41,8 @@ class G1JointStateBridge(Node):
 
     def callback(self, msg: LowState):
 
-        # msg.motor_state is 34 elements; map each .q field
-        positions = [m.q for m in msg.motor_state[:23]]
+        # ALWAYS index by motor ID, 0–22
+        positions = [msg.motor_state[i].q for i in range(23)]
 
         js = JointState()
         js.header.stamp = self.get_clock().now().to_msg()
