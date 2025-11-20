@@ -1,7 +1,7 @@
 services:
 
   lowstate_bridge:
-    image: theconstructai/g1_ros2_control
+    image: theconstructai/g1_description
     container_name: lowstate_bridge
     privileged: true
     network_mode: host
