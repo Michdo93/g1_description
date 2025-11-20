@@ -5,6 +5,13 @@ from rclpy.node import Node
 from sensor_msgs.msg import JointState
 from unitree_hg.msg import LowState
 
+ACTIVE_MOTOR_IDS = [
+    0, 1, 2, 3, 4, 5,
+    6, 7, 8, 9, 10, 11, 12,
+    16, 17, 18, 19, 20,
+    24, 25, 26, 27, 28
+]
+
 class G1JointStateBridge(Node):
     def __init__(self):
         super().__init__('g1_joint_state_bridge')
@@ -41,16 +48,15 @@ class G1JointStateBridge(Node):
 
     def callback(self, msg: LowState):
 
-        # ALWAYS index by motor ID, 0–22
-        positions = [msg.motor_state[i].q for i in range(23)]
+        positions = [msg.motor_state[i].q for i in ACTIVE_MOTOR_IDS]
 
         js = JointState()
         js.header.stamp = self.get_clock().now().to_msg()
-        js.name = self.joint_names
+        js.name = self.joint_names   # must be length 23
         js.position = positions
 
         self.pub.publish(js)
-
+        
 def main(args=None):
     rclpy.init(args=args)
     node = G1JointStateBridge()
