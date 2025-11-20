@@ -46,27 +46,27 @@ class G1JointStateBridge(Node):
             "right_wrist_roll_joint"
         ]
 
-def callback(self, msg: LowState):
-    # count zeros / inactive for debug
-    zeros = sum(1 for m in msg.motor_state if float(m.q) == 0.0)
-    inactive = sum(1 for m in msg.motor_state if m.mode == 0)
-    self.get_logger().debug(f'zeros={zeros} inactive={inactive}')
+    def callback(self, msg: LowState):
+        # count zeros / inactive for debug
+        zeros = sum(1 for m in msg.motor_state if float(m.q) == 0.0)
+        inactive = sum(1 for m in msg.motor_state if m.mode == 0)
+        self.get_logger().debug(f'zeros={zeros} inactive={inactive}')
 
-    # choose positions explicitly from the motor IDs you want
-    positions = [msg.motor_state[i].q for i in ACTIVE_MOTOR_IDS]
+        # choose positions explicitly from the motor IDs you want
+        positions = [msg.motor_state[i].q for i in ACTIVE_MOTOR_IDS]
 
-    if len(positions) != len(self.joint_names):
-        self.get_logger().error(
-            f'length mismatch: positions={len(positions)} names={len(self.joint_names)}'
-        )
-        return
+        if len(positions) != len(self.joint_names):
+            self.get_logger().error(
+                f'length mismatch: positions={len(positions)} names={len(self.joint_names)}'
+            )
+            return
 
-    js = JointState()
-    js.header.stamp = self.get_clock().now().to_msg()
-    js.name = self.joint_names
-    js.position = positions
-    self.pub.publish(js)
-    
+        js = JointState()
+        js.header.stamp = self.get_clock().now().to_msg()
+        js.name = self.joint_names
+        js.position = positions
+        self.pub.publish(js)
+
 def main(args=None):
     rclpy.init(args=args)
     node = G1JointStateBridge()
