@@ -27,28 +27,22 @@ class G1JointStateBridge(Node):
             "right_ankle_pitch_joint",
             "right_ankle_roll_joint",
             "waist_yaw_joint",
-            "waist_roll_joint",
-            "waist_pitch_joint",
             "left_shoulder_pitch_joint",
             "left_shoulder_roll_joint",
             "left_shoulder_yaw_joint",
             "left_elbow_joint",
             "left_wrist_roll_joint",
-            "left_wrist_pitch_joint",
-            "left_wrist_yaw_joint",
             "right_shoulder_pitch_joint",
             "right_shoulder_roll_joint",
             "right_shoulder_yaw_joint",
             "right_elbow_joint",
-            "right_wrist_roll_joint",
-            "right_wrist_pitch_joint",
-            "right_wrist_yaw_joint"
+            "right_wrist_roll_joint"
         ]
 
     def callback(self, msg: LowState):
 
         # msg.motor_state is 34 elements; map each .q field
-        positions = [m.q for m in msg.motor_state[:29]]
+        positions = [m.q for m in msg.motor_state[:23]]
 
         js = JointState()
         js.header.stamp = self.get_clock().now().to_msg()
