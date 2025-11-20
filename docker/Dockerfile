@@ -37,7 +37,7 @@ RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/ja
 
 # Copy the build artifacts from the build stage
 COPY --from=build_stage /ros2_ws /ros2_ws
-COPY --from=build_stage /unitree_ros2/ /cyclonedds_ws
+COPY --from=build_stage /unitree_ros2/cyclonedds_ws /unitree_ros2/cyclonedds_ws
 
 # Set the entrypoint for the runtime container
 ENTRYPOINT [ "/ros_entrypoint.sh" ]
