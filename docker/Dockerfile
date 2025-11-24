@@ -1,3 +1,4 @@
+# Build stage
 FROM ghcr.io/sloretz/ros:humble-ros-core AS build_stage
 
 # Install build dependencies
@@ -23,9 +24,11 @@ SHELL ["/bin/bash", "-c"]
 WORKDIR /ros2_ws
 RUN source /ros_entrypoint.sh && colcon build
 
+# Clone and build unitree_ros2 message packages
 WORKDIR /
 RUN git clone https://github.com/unitreerobotics/unitree_ros2.git && cd unitree_ros2/cyclonedds_ws && source /ros_entrypoint.sh && colcon build
 
+# Runtime stage
 FROM ghcr.io/sloretz/ros:humble-ros-core
 
 RUN echo "deb [trusted=yes] https://github.com/qiayuanl/unitree_buildfarm/raw/jammy-humble-arm64/ ./" | tee /etc/apt/sources.list.d/qiayuanl_unitree_buildfarm.list && \

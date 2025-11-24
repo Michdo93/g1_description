@@ -10,8 +10,8 @@ class G1JointStateBridge(Node):
     def __init__(self):
         super().__init__('g1_joint_state_bridge')
 
-        self.pub = self.create_publisher(JointState, '/joint_states', 10)
         self.sub = self.create_subscription(LowState, 'lf/lowstate', self.callback, 10)
+        self.pub = self.create_publisher(JointState, '/joint_states', 10)
 
         self.joint_names = [
             "left_hip_pitch_joint",
@@ -47,7 +47,6 @@ class G1JointStateBridge(Node):
 
     def callback(self, msg: LowState):
 
-        # msg.motor_state is 34 elements; map each .q field
         positions = [m.q for m in msg.motor_state[:29]]
 
         js = JointState()
