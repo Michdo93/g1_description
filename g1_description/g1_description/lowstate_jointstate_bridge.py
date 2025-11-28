@@ -2,16 +2,21 @@
 
 import rclpy
 from rclpy.node import Node
-
-from sensor_msgs.msg import JointState
 from unitree_hg.msg import LowState 
+from sensor_msgs.msg import JointState
+from rclpy.qos import QoSProfile, QoSReliabilityPolicy
 
 class G1JointStateBridge(Node):
     def __init__(self):
         super().__init__('g1_joint_state_bridge')
 
+        qos = QoSProfile(
+            depth=10,
+            reliability=QoSReliabilityPolicy.BEST_EFFORT
+        )
+
         self.sub = self.create_subscription(LowState, 'lf/lowstate', self.callback, 10)
-        self.pub = self.create_publisher(JointState, '/joint_states', 10)
+        self.pub = self.create_publisher(JointState, '/joint_states', qos)
 
         self.joint_names = [
             "left_hip_pitch_joint",
