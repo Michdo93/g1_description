@@ -12,7 +12,7 @@ class G1JointStateBridge(Node):
 
         qos = QoSProfile(
             depth=10,
-            reliability=QoSReliabilityPolicy.RELIABLE
+            reliability=QoSReliabilityPolicy.BEST_EFFORT
         )
 
         self.sub = self.create_subscription(LowState, 'lf/lowstate', self.callback, 10)
