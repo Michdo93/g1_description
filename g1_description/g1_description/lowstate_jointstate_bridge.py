@@ -51,7 +51,16 @@ class G1JointStateBridge(Node):
         ]
 
     def callback(self, msg: LowState):
-
+        # PRINT FULL LOWSTATE FOR DEBUGGING
+        print("=== /lf/lowstate DEBUG ===")
+        print(f"Timestamp: {msg.header.stamp}")
+        print(f"Num motors: {len(msg.motor_state)}")
+        print("Motor states:")
+        for i, motor in enumerate(msg.motor_state):
+            print(f"  Motor {i}: q={motor.q:.3f}, dq={getattr(motor, 'dq', 'N/A')}, tau={getattr(motor, 'tau', 'N/A')}")
+        print(f"Joint names count: {len(self.joint_names)}")
+        print("========================")
+        
         positions = [m.q for m in msg.motor_state[:29]]
 
         js = JointState()
